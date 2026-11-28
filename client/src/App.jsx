@@ -192,9 +192,13 @@ function App() {
         <div className="p-5">
 
           <div className="flex items-center gap-3 mb-9">
-            <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-200">
-              <Sparkles size={22} className="text-white" />
-            </div>
+            <div className="h-11 w-11 rounded-2xl bg-white border border-slate-100 flex items-center justify-center p-1.5 shadow-lg shadow-indigo-100">
+  <img
+    src="/logo.png"
+    alt="Rise AI Logo"
+    className="h-full w-full object-contain"
+  />
+</div>
 
             <div>
               <h2 className="font-extrabold text-slate-900 text-lg">
@@ -221,7 +225,11 @@ function App() {
             </p>
 
             <div className="flex items-center gap-3 bg-indigo-50 text-indigo-700 rounded-xl px-3 py-3 text-sm font-semibold">
-              <Sparkles size={17} />
+              <img
+  src="/logo.png"
+  alt="Rise AI"
+  className="h-5 w-5 object-contain"
+/>
               AI Assistant
             </div>
 

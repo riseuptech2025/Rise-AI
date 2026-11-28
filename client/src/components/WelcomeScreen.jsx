@@ -92,10 +92,10 @@ export default function WelcomeScreen({ onSuggestion }) {
           </h1>
 
           {/* Description */}
-          <p className="mt-3 max-w-xl text-xs leading-6 text-slate-500 sm:mt-4 sm:text-base sm:leading-7">
+          {/* <p className="mt-3 max-w-xl text-xs leading-6 text-slate-500 sm:mt-4 sm:text-base sm:leading-7">
             Your ideas deserve intelligent answers. Ask anything, explore
             possibilities, learn new things, and get things done with Rise AI.
-          </p>
+          </p> */}
         </div>
 
         {/* Feature highlights */}
