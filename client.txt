@@ -1,0 +1,1447 @@
+
+import {
+  Menu,
+  X,
+  Plus,
+//   Sparkles,
+  ShieldCheck,
+} from 'lucide-react';
+
+export default function ChatHeader({
+  onNewChat,
+  sidebarOpen,
+  setSidebarOpen,
+}) {
+  return (
+    <header className="sticky top-0 z-30 flex h-[68px] w-full items-center justify-between border-b border-slate-100 bg-white/95 px-3 backdrop-blur-xl sm:px-5">
+
+      {/* Left section */}
+      <div className="flex min-w-0 items-center gap-3">
+
+        {/* Mobile sidebar button */}
+        {/* <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 active:scale-95 md:hidden"
+          aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
+        >
+          {sidebarOpen ? <X size={22} /> : <Menu size={22} />}
+        </button> */}
+
+        {/* Logo */}
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1">
+          <img
+            src="/logo.png"
+            alt="Rise AI"
+            className="h-full w-full object-contain"
+          />
+        </div>
+
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+            Rise AI
+          </h1>
+          <div className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="text-[10px] font-medium text-slate-400 sm:text-xs">
+              AI Assistant
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Right section */}
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+
+        <div className="hidden items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-2 sm:flex">
+          <ShieldCheck size={14} className="text-emerald-600" />
+          <span className="text-xs font-semibold text-emerald-700">
+            Private Session
+          </span>
+        </div>
+
+        <button
+          onClick={onNewChat}
+          className="flex h-10 items-center gap-2 rounded-xl bg-slate-900 px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-95 sm:px-4 sm:text-sm"
+        >
+          <Plus size={17} />
+          <span>New Chat</span>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { useEffect, useRef } from 'react';
+
+import {
+  ArrowUp,
+  Globe,
+  Paperclip,
+  Sparkles,
+  Square,
+} from 'lucide-react';
+
+export default function ChatInput({
+  value,
+  onChange,
+  onSend,
+  onStop,
+  loading,
+  webSearch,
+  setWebSearch,
+}) {
+  const textareaRef = useRef(null);
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+
+    if (!textarea) return;
+
+    textarea.style.height = 'auto';
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 160)}px`;
+  }, [value]);
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+
+      if (!loading) {
+        onSend();
+      }
+    }
+  };
+
+  return (
+    <div className="w-full">
+
+      <div className="border border-slate-200 rounded-[25px] bg-white shadow-lg shadow-slate-200/60 focus-within:border-indigo-300 focus-within:shadow-indigo-100/70 transition-all p-3 sm:p-4">
+
+        <textarea
+          ref={textareaRef}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Message Rise AI..."
+          rows={1}
+          maxLength={4000}
+          className="w-full resize-none outline-none bg-transparent text-sm text-slate-800 placeholder:text-slate-400 px-2 py-2 min-h-[42px] max-h-40 leading-6"
+        />
+
+        <div className="flex items-center justify-between gap-2 mt-2">
+
+          <div className="flex items-center gap-1.5">
+
+            <button
+              type="button"
+              onClick={() => setWebSearch(!webSearch)}
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                webSearch
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
+                  : 'bg-slate-50 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600'
+              }`}
+              title="Toggle web search"
+            >
+              <Globe size={15} />
+              <span>Web Search</span>
+              {webSearch && (
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              )}
+            </button>
+
+            <span className="hidden sm:flex items-center gap-1 text-[11px] text-slate-400 px-2">
+              <Sparkles size={13} />
+              AI Powered
+            </span>
+
+          </div>
+
+          <div className="flex items-center gap-3">
+
+            <span className="hidden sm:block text-[10px] text-slate-300">
+              {value.length}/4000
+            </span>
+
+            {loading ? (
+              <button
+                onClick={onStop}
+                className="h-10 w-10 rounded-xl bg-slate-900 hover:bg-red-600 text-white flex items-center justify-center transition"
+                title="Stop generating"
+              >
+                <Square size={15} fill="currentColor" />
+              </button>
+            ) : (
+              <button
+                onClick={onSend}
+                disabled={!value.trim()}
+                className="h-10 w-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center shadow-md shadow-indigo-200 transition"
+                title="Send message"
+              >
+                <ArrowUp size={20} />
+              </button>
+            )}
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <p className="text-center text-[10px] text-slate-400 mt-3 px-2">
+        Rise AI can make mistakes. Verify important information and sources.
+      </p>
+
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { useState } from 'react';
+
+import {
+  UserRound,
+  Copy,
+  Check,
+  RefreshCw,
+  ExternalLink,
+  Sparkles,
+} from 'lucide-react';
+
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+export default function ChatMessage({
+  message,
+  onRegenerate,
+  isLastAssistant,
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const isAssistant = message.role === 'assistant';
+  const content = message.content || '';
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch (error) {
+      console.error('Failed to copy response:', error);
+    }
+  };
+
+  return (
+    <div
+      className={`group flex w-full items-start gap-3 py-5 sm:gap-4 ${
+        isAssistant ? '' : 'flex-row-reverse'
+      }`}
+    >
+      {/* Avatar */}
+      <div className="shrink-0 pt-0.5">
+        {isAssistant ? (
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1 shadow-sm sm:h-11 sm:w-11">
+            <img
+              src="/logo.png"
+              alt="Rise AI"
+              className="h-full w-full object-contain"
+            />
+          </div>
+        ) : (
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 shadow-sm sm:h-11 sm:w-11">
+            <UserRound size={20} />
+          </div>
+        )}
+      </div>
+
+      {/* Message Container */}
+      <div
+        className={`min-w-0 flex-1 ${
+          isAssistant
+            ? 'max-w-[90%] sm:max-w-[85%]'
+            : 'flex max-w-[90%] flex-col items-end sm:max-w-[85%]'
+        }`}
+      >
+        {/* Name and Label */}
+        <div
+          className={`mb-2 flex items-center gap-2 ${
+            isAssistant ? '' : 'justify-end'
+          }`}
+        >
+          <span className="text-sm font-bold tracking-tight text-slate-800">
+            {isAssistant ? 'Rise AI' : 'You'}
+          </span>
+
+          {isAssistant && (
+            <span className="rounded-full border border-indigo-100 bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-600">
+              AI Assistant
+            </span>
+          )}
+        </div>
+
+        {/* Message Content */}
+        <div
+          className={`min-w-0 max-w-full break-words ${
+            isAssistant
+              ? 'inline-block rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-4 py-3 text-slate-700 shadow-sm sm:px-5 sm:py-4'
+              : 'inline-block rounded-2xl rounded-tr-sm bg-gradient-to-br from-indigo-600 to-blue-600 px-4 py-3 text-white shadow-md shadow-indigo-100/50'
+          }`}
+        >
+          {isAssistant ? (
+            <div className="prose prose-sm max-w-none break-words text-sm leading-7
+              prose-headings:mb-3 prose-headings:mt-5 prose-headings:font-bold prose-headings:text-slate-900
+              prose-p:my-2 prose-p:leading-7 prose-p:text-slate-700
+              prose-a:font-medium prose-a:text-indigo-600 prose-a:no-underline hover:prose-a:underline
+              prose-strong:font-bold prose-strong:text-slate-900
+              prose-code:rounded prose-code:bg-slate-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-indigo-700
+              prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:bg-slate-900 prose-pre:text-slate-100
+              prose-li:my-1 prose-li:text-slate-700
+              prose-blockquote:border-l-4 prose-blockquote:border-indigo-400 prose-blockquote:text-slate-600
+              prose-table:block prose-table:overflow-x-auto
+              prose-th:bg-slate-100 prose-th:px-3 prose-th:py-2
+              prose-td:border prose-td:border-slate-200 prose-td:px-3 prose-td:py-2"
+            >
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  a: ({ children, href }) => (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {children}
+                    </a>
+                  ),
+                }}
+              >
+                {content}
+              </ReactMarkdown>
+            </div>
+          ) : (
+            <p className="whitespace-pre-wrap break-words text-sm leading-7">
+              {content}
+            </p>
+          )}
+        </div>
+
+        {/* Sources */}
+        {isAssistant &&
+          Array.isArray(message.sources) &&
+          message.sources.length > 0 && (
+            <div className="mt-4 w-full">
+              <div className="mb-2 flex items-center gap-2">
+                <ExternalLink size={14} className="text-indigo-500" />
+
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Sources
+                </h4>
+
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
+                  {message.sources.length}
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                {message.sources.map((source, index) => (
+                  <a
+                    key={source.url || index}
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-xs transition-all duration-200 hover:border-indigo-200 hover:bg-indigo-50/50"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 font-bold text-indigo-600">
+                      {index + 1}
+                    </span>
+
+                    <span className="min-w-0 flex-1 truncate font-medium text-slate-600">
+                      {source.title || source.url}
+                    </span>
+
+                    <ExternalLink
+                      size={14}
+                      className="shrink-0 text-slate-400"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+        {/* Message Actions */}
+        {isAssistant && (
+          <div className="mt-3 flex items-center gap-1 opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100">
+            <button
+              onClick={handleCopy}
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-indigo-50 hover:text-indigo-600"
+              title="Copy response"
+            >
+              {copied ? (
+                <>
+                  <Check size={14} className="text-emerald-500" />
+                  <span className="text-emerald-600">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy size={14} />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+
+            {isLastAssistant && onRegenerate && (
+              <button
+                onClick={onRegenerate}
+                className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-indigo-50 hover:text-indigo-600"
+                title="Regenerate response"
+              >
+                <RefreshCw size={14} />
+                <span>Regenerate</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+export default function TypingIndicator() {
+  return (
+    <div className="flex w-full items-start gap-3 mb-7 sm:gap-4">
+
+      {/* Rise AI Logo */}
+      <div className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+        <img
+          src="/logo.png"
+          alt="Rise AI"
+          className="h-full w-full object-contain"
+        />
+      </div>
+
+      {/* Typing Animation */}
+      <div className="flex items-center gap-2 pt-1">
+
+        <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white px-5 py-4 shadow-sm">
+
+          <span className="typing-dot h-2 w-2 rounded-full bg-indigo-500" />
+          <span className="typing-dot h-2 w-2 rounded-full bg-indigo-500" />
+          <span className="typing-dot h-2 w-2 rounded-full bg-indigo-500" />
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+import {
+  Sparkles,
+  Code2,
+  Search,
+  Lightbulb,
+  GraduationCap,
+  ArrowUpRight,
+  MessageSquare,
+  Globe,
+  Zap,
+  ShieldCheck,
+} from 'lucide-react';
+
+const suggestions = [
+  {
+    icon: Code2,
+    title: 'Write code',
+    description: 'Build, debug, and understand code with AI.',
+    prompt: 'Help me write a modern React application.',
+    bg: 'bg-blue-50',
+    iconColor: 'text-blue-600',
+  },
+  {
+    icon: Search,
+    title: 'Explore the web',
+    description: 'Discover information and explore new topics.',
+    prompt: 'Tell me about the latest technology trends.',
+    bg: 'bg-violet-50',
+    iconColor: 'text-violet-600',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Get creative',
+    description: 'Generate ideas and bring your imagination to life.',
+    prompt: 'Give me some creative startup business ideas.',
+    bg: 'bg-amber-50',
+    iconColor: 'text-amber-600',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Learn something',
+    description: 'Understand difficult concepts in simple language.',
+    prompt: 'Explain artificial intelligence in simple words.',
+    bg: 'bg-emerald-50',
+    iconColor: 'text-emerald-600',
+  },
+];
+
+export default function WelcomeScreen({ onSuggestion }) {
+  return (
+    <div className="relative flex min-h-full w-full flex-col items-center justify-center overflow-hidden px-3 py-7 sm:px-8 sm:py-14">
+
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-32 top-10 h-72 w-72 rounded-full bg-blue-100/50 blur-3xl" />
+        <div className="absolute -right-32 top-20 h-72 w-72 rounded-full bg-violet-100/50 blur-3xl" />
+        <div className="absolute bottom-0 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-cyan-100/40 blur-3xl" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-4xl">
+
+        {/* Brand section */}
+        <div className="mb-7 flex flex-col items-center text-center sm:mb-10">
+
+          {/* Logo */}
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white bg-white p-2.5 shadow-xl shadow-blue-100/60 sm:mb-5 sm:h-24 sm:w-24 sm:rounded-[28px] sm:p-3">
+            <img
+              src="/logo.png"
+              alt="Rise AI Logo"
+              className="h-full w-full object-contain"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+          </div>
+
+          {/* Badge */}
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 shadow-sm sm:gap-2 sm:px-4 sm:py-2">
+            <Sparkles size={13} className="text-blue-600 sm:h-[15px] sm:w-[15px]" />
+            <span className="text-[10px] font-semibold tracking-wide text-blue-700 sm:text-xs">
+              YOUR INTELLIGENT AI ASSISTANT
+            </span>
+          </div>
+
+          {/* Heading */}
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
+            Meet{' '}
+            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
+              Rise AI
+            </span>
+          </h1>
+
+          {/* Description */}
+          <p className="mt-3 max-w-xl text-xs leading-6 text-slate-500 sm:mt-4 sm:text-base sm:leading-7">
+            Your ideas deserve intelligent answers. Ask anything, explore
+            possibilities, learn new things, and get things done with Rise AI.
+          </p>
+        </div>
+
+        {/* Feature highlights */}
+        <div className="mb-7 grid grid-cols-3 gap-2 sm:mb-11 sm:gap-4">
+
+          {/* Smart Answers */}
+          <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white bg-white/70 px-1.5 py-3 shadow-sm backdrop-blur-sm sm:flex-row sm:justify-center sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-4">
+            <div className="rounded-lg bg-blue-50 p-1.5 sm:rounded-xl sm:p-2">
+              <Zap size={16} className="text-blue-600 sm:h-[18px] sm:w-[18px]" />
+            </div>
+            <span className="text-center text-[10px] font-semibold text-slate-700 sm:text-sm">
+              Smart Answers
+            </span>
+          </div>
+
+          {/* Web Search */}
+          <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white bg-white/70 px-1.5 py-3 shadow-sm backdrop-blur-sm sm:flex-row sm:justify-center sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-4">
+            <div className="rounded-lg bg-violet-50 p-1.5 sm:rounded-xl sm:p-2">
+              <Globe size={16} className="text-violet-600 sm:h-[18px] sm:w-[18px]" />
+            </div>
+            <span className="text-center text-[10px] font-semibold text-slate-700 sm:text-sm">
+              Web Search
+            </span>
+          </div>
+
+          {/* Easy to Use */}
+          <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white bg-white/70 px-1.5 py-3 shadow-sm backdrop-blur-sm sm:flex-row sm:justify-center sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-4">
+            <div className="rounded-lg bg-emerald-50 p-1.5 sm:rounded-xl sm:p-2">
+              <ShieldCheck size={16} className="text-emerald-600 sm:h-[18px] sm:w-[18px]" />
+            </div>
+            <span className="text-center text-[10px] font-semibold text-slate-700 sm:text-sm">
+              Easy to Use
+            </span>
+          </div>
+        </div>
+
+        {/* Suggestions heading */}
+        <div className="mb-3 flex items-center justify-between sm:mb-4">
+          <div>
+            <h2 className="text-sm font-bold text-slate-800 sm:text-lg">
+              What would you like to do?
+            </h2>
+
+            <p className="mt-0.5 text-[10px] text-slate-400 sm:mt-1 sm:text-sm">
+              Choose a starting point or ask your own question.
+            </p>
+          </div>
+
+          <Sparkles
+            size={17}
+            className="shrink-0 text-blue-500 sm:h-5 sm:w-5"
+          />
+        </div>
+
+        {/* Suggestion cards */}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+          {suggestions.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <button
+                key={item.title}
+                onClick={() => onSuggestion(item.prompt)}
+                className="group flex min-w-0 items-center gap-2.5 rounded-xl border border-slate-100 bg-white/90 p-2.5 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-100/50 sm:gap-4 sm:rounded-2xl sm:p-5"
+              >
+                {/* Icon */}
+                <div
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:h-12 sm:w-12 sm:rounded-2xl ${item.bg} transition-transform duration-300 group-hover:scale-110`}
+                >
+                  <Icon
+                    size={19}
+                    className={`${item.iconColor} sm:hidden`}
+                  />
+
+                  <Icon
+                    size={22}
+                    className={`${item.iconColor} hidden sm:block`}
+                  />
+                </div>
+
+                {/* Text */}
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[11px] font-bold leading-tight text-slate-800 sm:text-base">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-1 line-clamp-2 text-[9px] leading-[14px] text-slate-500 sm:text-sm sm:leading-5">
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* Arrow - desktop only */}
+                <ArrowUpRight
+                  size={19}
+                  className="hidden shrink-0 text-slate-300 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-blue-600 sm:block"
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Footer */}
+        <div className="mt-7 flex flex-col items-center gap-1.5 text-center sm:mt-11 sm:gap-2">
+
+          <div className="flex items-center gap-1.5 text-[10px] text-slate-400 sm:gap-2 sm:text-xs">
+            <MessageSquare size={12} className="sm:h-[14px] sm:w-[14px]" />
+            <span>Start a conversation. Your chat stays in this session.</span>
+          </div>
+
+          <p className="text-[9px] font-medium tracking-wide text-slate-400 sm:text-[11px]">
+            POWERED BY RISEUP-TECH SOFTWARE COMPANY
+          </p>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Sparkles,
+  MessageSquare,
+  ShieldCheck,
+  Trash2,
+  X,
+  Zap,
+  ExternalLink,
+} from 'lucide-react';
+
+import ChatHeader from './components/ChatHeader';
+import WelcomeScreen from './components/WelcomeScreen';
+import ChatInput from './components/ChatInput';
+import ChatMessage from './components/ChatMessage';
+import TypingIndicator from './components/TypingIndicator';
+
+import { sendMessage } from './services/api';
+
+function App() {
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [webSearch, setWebSearch] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [error, setError] = useState('');
+
+  const controllerRef = useRef(null);
+  const messagesEndRef = useRef(null);
+  const messagesRef = useRef(messages);
+  const loadingRef = useRef(false);
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'end',
+    });
+  }, [messages, loading]);
+
+  const stopGenerating = useCallback(() => {
+    controllerRef.current?.abort();
+    controllerRef.current = null;
+    loadingRef.current = false;
+    setLoading(false);
+  }, []);
+
+  const newChat = useCallback(() => {
+    stopGenerating();
+
+    setMessages([]);
+    setInput('');
+    setError('');
+    setWebSearch(false);
+    setSidebarOpen(false);
+  }, [stopGenerating]);
+
+  const requestAnswer = useCallback(async ({
+    question,
+    history,
+    useSearch,
+  }) => {
+    const controller = new AbortController();
+
+    controllerRef.current = controller;
+    loadingRef.current = true;
+
+    setLoading(true);
+    setError('');
+
+    try {
+      const data = await sendMessage({
+        message: question,
+        history,
+        webSearch: useSearch,
+        signal: controller.signal,
+      });
+
+      if (controller.signal.aborted) return;
+
+      if (!data.success) {
+        throw new Error(data.message || 'Something went wrong.');
+      }
+
+      setMessages((previous) => [
+        ...previous,
+        {
+          id: Date.now() + Math.random(),
+          role: 'assistant',
+          content: data.answer,
+          sources: data.sources || [],
+        },
+      ]);
+
+    } catch (err) {
+      if (err.code === 'ERR_CANCELED' || err.name === 'CanceledError') {
+        return;
+      }
+
+      const message =
+        err.response?.data?.message ||
+        err.message ||
+        'Unable to connect to Rise AI. Please try again.';
+
+      setError(message);
+
+    } finally {
+      if (controllerRef.current === controller) {
+        controllerRef.current = null;
+        loadingRef.current = false;
+        setLoading(false);
+      }
+    }
+  }, []);
+
+  const handleSend = useCallback(async (suggestion) => {
+    if (loadingRef.current) return;
+
+    const question = (suggestion ?? input).trim();
+
+    if (!question) return;
+
+    const currentMessages = messagesRef.current;
+
+    const history = currentMessages.map((item) => ({
+      role: item.role,
+      content: item.content,
+    }));
+
+    setMessages((previous) => [
+      ...previous,
+      {
+        id: Date.now() + Math.random(),
+        role: 'user',
+        content: question,
+      },
+    ]);
+
+    setInput('');
+    setSidebarOpen(false);
+
+    await requestAnswer({
+      question,
+      history,
+      useSearch: webSearch,
+    });
+  }, [input, webSearch, requestAnswer]);
+
+  const handleRegenerate = useCallback(async () => {
+    if (loadingRef.current) return;
+
+    const currentMessages = messagesRef.current;
+
+    if (currentMessages.length < 2) return;
+
+    const lastUserIndex = currentMessages.findLastIndex(
+      (item) => item.role === 'user'
+    );
+
+    if (lastUserIndex < 0) return;
+
+    const lastUserMessage = currentMessages[lastUserIndex];
+
+    const history = currentMessages
+      .slice(0, lastUserIndex)
+      .map((item) => ({
+        role: item.role,
+        content: item.content,
+      }));
+
+    setMessages(currentMessages.slice(0, lastUserIndex + 1));
+
+    await requestAnswer({
+      question: lastUserMessage.content,
+      history,
+      useSearch: webSearch,
+    });
+  }, [webSearch, requestAnswer]);
+
+  const isEmpty = messages.length === 0;
+
+  return (
+    <div className="h-[100dvh] w-full flex bg-white overflow-hidden">
+
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:flex w-[260px] shrink-0 flex-col bg-[#fafbfe] border-r border-slate-100">
+
+        <div className="p-5">
+
+          <div className="flex items-center gap-3 mb-9">
+            <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-200">
+              <Sparkles size={22} className="text-white" />
+            </div>
+
+            <div>
+              <h2 className="font-extrabold text-slate-900 text-lg">
+                Rise AI
+              </h2>
+              <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">
+                By Riseup-Tech
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={newChat}
+            className="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl py-3 font-semibold text-sm shadow-lg shadow-indigo-200 transition"
+          >
+            <MessageSquare size={17} />
+            New Conversation
+          </button>
+
+          <div className="mt-9">
+
+            <p className="text-[10px] font-bold tracking-[1.5px] uppercase text-slate-400 mb-4">
+              Workspace
+            </p>
+
+            <div className="flex items-center gap-3 bg-indigo-50 text-indigo-700 rounded-xl px-3 py-3 text-sm font-semibold">
+              <Sparkles size={17} />
+              AI Assistant
+            </div>
+
+          </div>
+
+        </div>
+
+        <div className="flex-1 px-5 py-3">
+
+          <div className="border-t border-slate-200 pt-6">
+            <div className="flex items-center gap-2 mb-3">
+              <ShieldCheck size={16} className="text-emerald-600" />
+              <p className="text-sm font-bold text-slate-700">
+                Private by design
+              </p>
+            </div>
+
+            <p className="text-xs text-slate-500 leading-6">
+              Your conversations are kept temporarily in browser memory.
+              Rise AI does not provide saved chat history.
+            </p>
+          </div>
+
+          <div className="mt-7 border border-slate-200 bg-white rounded-2xl p-4">
+            <div className="flex items-center gap-2 text-indigo-600 mb-2">
+              <Zap size={16} />
+              <span className="text-xs font-bold">AI Capabilities</span>
+            </div>
+
+            <ul className="space-y-2 text-xs text-slate-500">
+              <li>• Intelligent conversations</li>
+              <li>• Web research</li>
+              <li>• Programming assistance</li>
+              <li>• Learning and creativity</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div className="p-5 border-t border-slate-100">
+
+          <a
+            href="https://riseuptech.com.np"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between text-xs text-slate-500 hover:text-indigo-600 transition"
+          >
+            Riseup-Tech Software Company
+            <ExternalLink size={13} />
+          </a>
+
+          <p className="text-[10px] text-slate-400 mt-2">
+            © {new Date().getFullYear()} Rise AI
+          </p>
+
+        </div>
+
+      </aside>
+
+      {/* Mobile Sidebar Overlay */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-slate-900/30 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        >
+          <aside
+            className="w-[280px] h-full bg-white shadow-2xl p-5 flex flex-col"
+            onClick={(event) => event.stopPropagation()}
+          >
+
+            <div className="flex items-center justify-between mb-8">
+
+              <div className="flex items-center gap-2">
+                <div className="h-10 w-10 bg-indigo-600 rounded-xl flex items-center justify-center">
+                  <Sparkles className="text-white" size={21} />
+                </div>
+                <span className="font-bold text-lg">Rise AI</span>
+              </div>
+
+              <button
+                onClick={() => setSidebarOpen(false)}
+                className="p-2 rounded-lg hover:bg-slate-100"
+              >
+                <X size={20} />
+              </button>
+
+            </div>
+
+            <button
+              onClick={newChat}
+              className="w-full bg-indigo-600 text-white rounded-xl p-3 flex items-center justify-center gap-2 font-semibold text-sm"
+            >
+              <MessageSquare size={17} />
+              New Conversation
+            </button>
+
+            <div className="mt-8 border border-slate-200 rounded-xl p-4">
+              <div className="flex items-center gap-2 text-emerald-600 font-semibold text-sm">
+                <ShieldCheck size={17} />
+                Private Session
+              </div>
+              <p className="text-xs text-slate-500 mt-2 leading-6">
+                Conversations are temporary and are not saved as chat history.
+              </p>
+            </div>
+
+            <div className="mt-auto text-xs text-slate-400">
+              © {new Date().getFullYear()} Riseup-Tech Software Company
+            </div>
+
+          </aside>
+        </div>
+      )}
+
+      {/* Main Application */}
+      <main className="flex-1 min-w-0 flex flex-col relative">
+
+        <ChatHeader
+  onNewChat={newChat}
+  sidebarOpen={sidebarOpen}
+  setSidebarOpen={setSidebarOpen}
+/>
+
+        {/* Chat Area */}
+        <section className="flex-1 min-h-0 overflow-y-auto chat-scroll">
+
+          {isEmpty ? (
+            <div className="min-h-full flex items-center justify-center">
+              <WelcomeScreen onSuggestion={handleSend} />
+            </div>
+          ) : (
+            <div className="w-full max-w-4xl mx-auto px-4 sm:px-7 pt-8 pb-10">
+
+              {messages.map((message, index) => (
+                <ChatMessage
+                  key={message.id}
+                  message={message}
+                  onRegenerate={handleRegenerate}
+                  isLastAssistant={
+                    message.role === 'assistant' &&
+                    index === messages.length - 1 &&
+                    !loading
+                  }
+                />
+              ))}
+
+              {loading && <TypingIndicator />}
+
+              {error && (
+                <div className="my-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 flex items-start gap-3">
+                  <div className="flex-1">
+                    <p className="font-semibold">Unable to generate response</p>
+                    <p className="text-xs mt-1 leading-5">{error}</p>
+                  </div>
+
+                  <button
+                    onClick={() => setError('')}
+                    className="p-1 hover:bg-red-100 rounded-lg"
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+              )}
+
+              <div ref={messagesEndRef} />
+
+            </div>
+          )}
+
+        </section>
+
+        {/* Input Area */}
+        <footer className="shrink-0 bg-white border-t border-slate-100 px-3 sm:px-6 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+
+          <div className="max-w-4xl mx-auto">
+
+            <ChatInput
+              value={input}
+              onChange={setInput}
+              onSend={handleSend}
+              onStop={stopGenerating}
+              loading={loading}
+              webSearch={webSearch}
+              setWebSearch={setWebSearch}
+            />
+
+          </div>
+
+        </footer>
+
+      </main>
+
+    </div>
+  );
+}
+
+export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #ddd6fe;
+  color: #312e81;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d8dce5 transparent;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #d8dce5;
+  border-radius: 20px;
+}
+
+.markdown-content p {
+  margin: 0 0 12px;
+  line-height: 1.8;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  font-weight: 700;
+  color: #172033;
+  margin: 20px 0 10px;
+}
+
+.markdown-content h1 {
+  font-size: 1.5rem;
+}
+
+.markdown-content h2 {
+  font-size: 1.25rem;
+}
+
+.markdown-content h3 {
+  font-size: 1.1rem;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.markdown-content ul {
+  list-style: disc;
+}
+
+.markdown-content ol {
+  list-style: decimal;
+}
+
+.markdown-content li {
+  margin: 5px 0;
+  line-height: 1.7;
+}
+
+.markdown-content a {
+  color: #635bdb;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid #8b5cf6;
+  padding-left: 14px;
+  margin: 14px 0;
+  color: #64748b;
+}
+
+.markdown-content pre {
+  overflow-x: auto;
+  background: #101827;
+  color: #e5e7eb;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.markdown-content code {
+  font-family: Consolas, Monaco, monospace;
+}
+
+.markdown-content :not(pre) > code {
+  background: #f1f0ff;
+  color: #6d45c8;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #e5e7eb;
+  padding: 9px;
+  text-align: left;
+}
+
+.markdown-content th {
+  background: #f8fafc;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+.typing-dot {
+  animation: typing 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+VITE_API_URL=http://localhost:5000/api
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});

@@ -1,0 +1,123 @@
+
+import { useEffect, useRef } from 'react';
+
+import {
+  ArrowUp,
+  Globe,
+  Paperclip,
+  Sparkles,
+  Square,
+} from 'lucide-react';
+
+export default function ChatInput({
+  value,
+  onChange,
+  onSend,
+  onStop,
+  loading,
+  webSearch,
+  setWebSearch,
+}) {
+  const textareaRef = useRef(null);
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+
+    if (!textarea) return;
+
+    textarea.style.height = 'auto';
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 160)}px`;
+  }, [value]);
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+
+      if (!loading) {
+        onSend();
+      }
+    }
+  };
+
+  return (
+    <div className="w-full">
+
+      <div className="border border-slate-200 rounded-[25px] bg-white shadow-lg shadow-slate-200/60 focus-within:border-indigo-300 focus-within:shadow-indigo-100/70 transition-all p-3 sm:p-4">
+
+        <textarea
+          ref={textareaRef}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Message Rise AI..."
+          rows={1}
+          maxLength={4000}
+          className="w-full resize-none outline-none bg-transparent text-sm text-slate-800 placeholder:text-slate-400 px-2 py-2 min-h-[42px] max-h-40 leading-6"
+        />
+
+        <div className="flex items-center justify-between gap-2 mt-2">
+
+          <div className="flex items-center gap-1.5">
+
+            <button
+              type="button"
+              onClick={() => setWebSearch(!webSearch)}
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                webSearch
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
+                  : 'bg-slate-50 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600'
+              }`}
+              title="Toggle web search"
+            >
+              <Globe size={15} />
+              <span>Web Search</span>
+              {webSearch && (
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              )}
+            </button>
+
+            <span className="hidden sm:flex items-center gap-1 text-[11px] text-slate-400 px-2">
+              <Sparkles size={13} />
+              AI Powered
+            </span>
+
+          </div>
+
+          <div className="flex items-center gap-3">
+
+            <span className="hidden sm:block text-[10px] text-slate-300">
+              {value.length}/4000
+            </span>
+
+            {loading ? (
+              <button
+                onClick={onStop}
+                className="h-10 w-10 rounded-xl bg-slate-900 hover:bg-red-600 text-white flex items-center justify-center transition"
+                title="Stop generating"
+              >
+                <Square size={15} fill="currentColor" />
+              </button>
+            ) : (
+              <button
+                onClick={onSend}
+                disabled={!value.trim()}
+                className="h-10 w-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center shadow-md shadow-indigo-200 transition"
+                title="Send message"
+              >
+                <ArrowUp size={20} />
+              </button>
+            )}
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <p className="text-center text-[10px] text-slate-400 mt-3 px-2">
+        Rise AI can make mistakes. Verify important information and sources.
+      </p>
+
+    </div>
+  );
+}
