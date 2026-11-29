@@ -48,7 +48,7 @@ export default function ChatMessage({
           <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1 shadow-sm sm:h-11 sm:w-11">
             <img
               src="/logo.png"
-              alt="Rise AI"
+              alt="Nexon AI"
               className="h-full w-full object-contain"
             />
           </div>
@@ -74,7 +74,7 @@ export default function ChatMessage({
           }`}
         >
           <span className="text-sm font-bold tracking-tight text-slate-800">
-            {isAssistant ? 'Rise AI' : 'You'}
+            {isAssistant ? 'Nexon AI' : 'You'}
           </span>
 
           {isAssistant && (

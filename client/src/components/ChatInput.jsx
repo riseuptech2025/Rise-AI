@@ -49,7 +49,7 @@ export default function ChatInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Message Rise AI..."
+          placeholder="Message Nexon AI..."
           rows={1}
           maxLength={4000}
           className="w-full resize-none outline-none bg-transparent text-sm text-slate-800 placeholder:text-slate-400 px-2 py-2 min-h-[42px] max-h-40 leading-6"
@@ -115,7 +115,7 @@ export default function ChatInput({
       </div>
 
       <p className="text-center text-[10px] text-slate-400 mt-3 px-2">
-        Rise AI can make mistakes. Verify important information and sources.
+        Nexon AI can make mistakes. Verify important information and sources.
       </p>
 
     </div>

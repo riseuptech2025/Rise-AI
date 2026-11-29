@@ -104,7 +104,7 @@ function App() {
       const message =
         err.response?.data?.message ||
         err.message ||
-        'Unable to connect to Rise AI. Please try again.';
+        'Unable to connect to Nexon AI. Please try again.';
 
       setError(message);
 
@@ -202,7 +202,7 @@ function App() {
                 <div className="h-10 w-10 bg-indigo-600 rounded-xl flex items-center justify-center">
                   <Sparkles className="text-white" size={21} />
                 </div>
-                <span className="font-bold text-lg">Rise AI</span>
+                <span className="font-bold text-lg">Nexon AI</span>
               </div>
 
               <button

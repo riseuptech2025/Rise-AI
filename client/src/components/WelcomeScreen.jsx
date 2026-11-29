@@ -67,7 +67,7 @@ export default function WelcomeScreen({ onSuggestion }) {
           <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white bg-white p-2.5 shadow-xl shadow-blue-100/60 sm:mb-5 sm:h-24 sm:w-24 sm:rounded-[28px] sm:p-3">
             <img
               src="/logo.png"
-              alt="Rise AI Logo"
+              alt="Nexon AI Logo"
               className="h-full w-full object-contain"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
@@ -87,14 +87,14 @@ export default function WelcomeScreen({ onSuggestion }) {
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
             Meet{' '}
             <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              Rise AI
+              Nexon AI
             </span>
           </h1>
 
           {/* Description */}
           {/* <p className="mt-3 max-w-xl text-xs leading-6 text-slate-500 sm:mt-4 sm:text-base sm:leading-7">
             Your ideas deserve intelligent answers. Ask anything, explore
-            possibilities, learn new things, and get things done with Rise AI.
+            possibilities, learn new things, and get things done with Nexon AI.
           </p> */}
         </div>
 

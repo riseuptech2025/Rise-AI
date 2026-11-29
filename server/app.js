@@ -20,10 +20,10 @@ app.use(helmet({
   },
 }));
 
-// app.js in Rise AI BE
+// app.js in Nexon AI BE
 app.use(cors({
   origin: [
-    process.env.CLIENT_URL,               // Rise AI's own origin
+    process.env.CLIENT_URL,               // Nexon AI's own origin
     process.env.NEXORA_URL || 'http://localhost:5173', // Nexora embedding origin
   ],
   credentials: false,
@@ -41,7 +41,7 @@ app.use('/api', rateLimit({
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
-    message: 'Rise AI API is running'
+    message: 'Nexon AI API is running'
   });
 });
 

@@ -3,11 +3,11 @@ export default function TypingIndicator() {
   return (
     <div className="flex w-full items-start gap-3 mb-7 sm:gap-4">
 
-      {/* Rise AI Logo */}
+      {/* Nexon AI Logo */}
       <div className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
         <img
           src="/logo.png"
-          alt="Rise AI"
+          alt="Nexon AI"
           className="h-full w-full object-contain"
         />
       </div>

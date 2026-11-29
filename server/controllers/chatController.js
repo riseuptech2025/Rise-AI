@@ -60,7 +60,7 @@ exports.chat = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Rise AI request failed:', error.message);
+    console.error('Nexon AI request failed:', error.message);
 
     return res.status(500).json({
       success: false,

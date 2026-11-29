@@ -7,7 +7,7 @@ async function generateAnswer(message, history = [], sources = []) {
   }
 
   const systemPrompt = `
-You are Rise AI, an intelligent assistant developed by
+You are Nexon AI, an intelligent assistant developed by
 Riseup-Tech Software Company.
 
 Your responsibilities:

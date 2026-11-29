@@ -31,14 +31,14 @@ export default function ChatHeader({
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1">
           <img
             src="/logo.png"
-            alt="Rise AI"
+            alt="Nexon AI"
             className="h-full w-full object-contain"
           />
         </div>
 
         <div className="min-w-0">
           <h1 className="truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-            Rise AI
+            Nexon AI
           </h1>
           <div className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
