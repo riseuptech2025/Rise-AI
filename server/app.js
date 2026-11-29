@@ -10,10 +10,23 @@ const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 
-app.use(helmet());
+// app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+      'frame-ancestors': ["'self'", process.env.NEXORA_URL || 'http://localhost:5173'],
+    },
+  },
+}));
 
+// app.js in Rise AI BE
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+  origin: [
+    process.env.CLIENT_URL,               // Rise AI's own origin
+    process.env.NEXORA_URL || 'http://localhost:5173', // Nexora embedding origin
+  ],
+  credentials: false,
 }));
 
 app.use(express.json({ limit: '20kb' }));
