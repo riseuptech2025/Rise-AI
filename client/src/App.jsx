@@ -342,7 +342,7 @@ function App() {
         </section>
 
         {/* ✅ FOOTER — fixed at bottom, sits on keyboard */}
-        <footer className="shrink-0 border-t border-slate-100 bg-white px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:px-6 sm:pt-4">
+        <footer className="shrink-0 border-t border-slate-100 bg-white px-3 pt-2 pb-2 sm:px-6 sm:pt-4 sm:pb-4">
           <div className="mx-auto max-w-4xl">
             <ChatInput
               value={input}
