@@ -1,4 +1,3 @@
-
 import axios from 'axios';
 
 const API = axios.create({
@@ -13,6 +12,7 @@ export const sendMessage = async ({
   message,
   history = [],
   webSearch = false,
+  language = 'en',
   signal,
 }) => {
   const response = await API.post(
@@ -21,6 +21,7 @@ export const sendMessage = async ({
       message,
       history,
       webSearch,
+      language,
     },
     { signal }
   );

@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Sparkles,
@@ -6,8 +5,6 @@ import {
   ShieldCheck,
   Trash2,
   X,
-  Zap,
-  ExternalLink,
 } from 'lucide-react';
 
 import ChatHeader from './components/ChatHeader';
@@ -25,6 +22,23 @@ function App() {
   const [webSearch, setWebSearch] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [error, setError] = useState('');
+
+  // ✅ NEW: language state, persisted to localStorage
+  const [language, setLanguage] = useState(() => {
+    try {
+      return localStorage.getItem('nexon_language') || 'en';
+    } catch {
+      return 'en';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('nexon_language', language);
+    } catch {
+      /* ignore */
+    }
+  }, [language]);
 
   const controllerRef = useRef(null);
   const messagesEndRef = useRef(null);
@@ -63,6 +77,7 @@ function App() {
     question,
     history,
     useSearch,
+    lang,
   }) => {
     const controller = new AbortController();
 
@@ -77,6 +92,7 @@ function App() {
         message: question,
         history,
         webSearch: useSearch,
+        language: lang,
         signal: controller.signal,
       });
 
@@ -120,7 +136,9 @@ function App() {
   const handleSend = useCallback(async (suggestion) => {
     if (loadingRef.current) return;
 
-    const question = (suggestion ?? input).trim();
+    // ✅ FIX: ignore non-string args (e.g. click events)
+    const raw = typeof suggestion === 'string' ? suggestion : input;
+    const question = raw.trim();
 
     if (!question) return;
 
@@ -147,8 +165,9 @@ function App() {
       question,
       history,
       useSearch: webSearch,
+      lang: language,
     });
-  }, [input, webSearch, requestAnswer]);
+  }, [input, webSearch, language, requestAnswer]);
 
   const handleRegenerate = useCallback(async () => {
     if (loadingRef.current) return;
@@ -178,8 +197,9 @@ function App() {
       question: lastUserMessage.content,
       history,
       useSearch: webSearch,
+      lang: language,
     });
-  }, [webSearch, requestAnswer]);
+  }, [webSearch, language, requestAnswer]);
 
   const isEmpty = messages.length === 0;
 
@@ -244,10 +264,12 @@ function App() {
       <main className="flex-1 min-w-0 flex flex-col relative">
 
         <ChatHeader
-  onNewChat={newChat}
-  sidebarOpen={sidebarOpen}
-  setSidebarOpen={setSidebarOpen}
-/>
+          onNewChat={newChat}
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
+          language={language}
+          setLanguage={setLanguage}
+        />
 
         {/* Chat Area */}
         <section className="flex-1 min-h-0 overflow-y-auto chat-scroll">

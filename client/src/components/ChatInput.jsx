@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from 'react';
 
 import {
@@ -91,7 +90,8 @@ export default function ChatInput({
 
             {loading ? (
               <button
-                onClick={onStop}
+                type="button"
+                onClick={() => onStop()}
                 className="h-10 w-10 rounded-xl bg-slate-900 hover:bg-red-600 text-white flex items-center justify-center transition"
                 title="Stop generating"
               >
@@ -99,7 +99,8 @@ export default function ChatInput({
               </button>
             ) : (
               <button
-                onClick={onSend}
+                type="button"
+                onClick={() => onSend()}
                 disabled={!value.trim()}
                 className="h-10 w-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center shadow-md shadow-indigo-200 transition"
                 title="Send message"
