@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Menu, X, Plus, ShieldCheck, Globe } from 'lucide-react';
 
 const LANGUAGES = [
@@ -12,10 +13,24 @@ export default function ChatHeader({
   language,
   setLanguage,
 }) {
-  return (
-    <header className="flex h-[60px] w-full items-center justify-between border-b border-slate-100 bg-white/95 px-3 backdrop-blur-xl sm:h-[68px] sm:px-5">
+  const [navItems, setNavItems] = useState([]);
 
-      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+  useEffect(() => {
+    const onMsg = (event) => {
+      if (event.data?.type === 'nexora:nav-items') {
+        setNavItems(Array.isArray(event.data.items) ? event.data.items : []);
+      }
+    };
+
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  return (
+    <>
+      <header className="flex h-[60px] w-full items-center justify-between border-b border-slate-100 bg-white/95 px-3 backdrop-blur-xl sm:h-[68px] sm:px-5">
+
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         {/* <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 active:scale-95 md:hidden"
@@ -39,9 +54,9 @@ export default function ChatHeader({
             </span>
           </div>
         </div>
-      </div>
+        </div>
 
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 sm:px-3">
           <Globe size={14} className="text-slate-500" />
           <select
@@ -72,7 +87,44 @@ export default function ChatHeader({
           <Plus size={16} />
           <span className="hidden xs:inline sm:inline">New Chat</span>
         </button>
-      </div>
-    </header>
+        </div>
+      </header>
+      {navItems.length > 0 && (
+        <nav
+          aria-label="Additional navigation"
+          className="fixed bottom-24 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg backdrop-blur-xl"
+        >
+          {navItems.map((item, index) => {
+            const label =
+              typeof item === 'string'
+                ? item
+                : item?.label ?? item?.title ?? item?.name ?? item?.text;
+            const href =
+              typeof item === 'object' && item !== null
+                ? item.href ?? item.url
+                : undefined;
+
+            if (typeof label !== 'string' || !label) return null;
+
+            return typeof href === 'string' && href ? (
+              <a
+                key={`${label}-${index}`}
+                href={href}
+                className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+              >
+                {label}
+              </a>
+            ) : (
+              <span
+                key={`${label}-${index}`}
+                className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700"
+              >
+                {label}
+              </span>
+            );
+          })}
+        </nav>
+      )}
+    </>
   );
 }
