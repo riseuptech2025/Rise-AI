@@ -15,6 +15,17 @@ import TypingIndicator from './components/TypingIndicator';
 
 import { sendMessage } from './services/api';
 
+const MAX_USER_HISTORY_CHARS = 4000;
+const MAX_ASSISTANT_HISTORY_CHARS = 16000;
+
+const truncateHistoryContent = (content, role) => {
+  const limit =
+    role === 'user' ? MAX_USER_HISTORY_CHARS : MAX_ASSISTANT_HISTORY_CHARS;
+  return content.length > limit
+    ? `${content.slice(0, limit - 1)}…`
+    : content;
+};
+
 function App() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -144,10 +155,12 @@ function App() {
 
     const currentMessages = messagesRef.current;
 
-    const history = currentMessages.map((item) => ({
-      role: item.role,
-      content: item.content,
-    }));
+    const history = currentMessages
+      .slice(-20)
+      .map((item) => ({
+        role: item.role,
+        content: truncateHistoryContent(item.content, item.role),
+      }));
 
     setMessages((previous) => [
       ...previous,
@@ -186,9 +199,10 @@ function App() {
 
     const history = currentMessages
       .slice(0, lastUserIndex)
+      .slice(-20)
       .map((item) => ({
         role: item.role,
-        content: item.content,
+        content: truncateHistoryContent(item.content, item.role),
       }));
 
     setMessages(currentMessages.slice(0, lastUserIndex + 1));
