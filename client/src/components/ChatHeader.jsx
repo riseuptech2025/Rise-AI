@@ -1,8 +1,8 @@
 import { Menu, X, Plus, ShieldCheck, Globe } from 'lucide-react';
 
 const LANGUAGES = [
-  { code: 'en', label: 'English', flag: '🇬🇧' },
-  { code: 'ne', label: 'नेपाली', flag: '🇳🇵' },
+  { code: 'en', label: '', flag: '🇬🇧' },
+  { code: 'ne', label: '', flag: '🇳🇵' },
 ];
 
 export default function ChatHeader({
@@ -16,13 +16,13 @@ export default function ChatHeader({
     <header className="flex h-[60px] w-full items-center justify-between border-b border-slate-100 bg-white/95 px-3 backdrop-blur-xl sm:h-[68px] sm:px-5">
 
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-        <button
+        {/* <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 active:scale-95 md:hidden"
           aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
         >
           {sidebarOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        </button> */}
 
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-1 sm:h-10 sm:w-10">
           <img src="/logo.png" alt="Nexon AI" className="h-full w-full object-contain" />
