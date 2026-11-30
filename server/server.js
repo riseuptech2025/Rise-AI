@@ -11,7 +11,9 @@ const server = app.listen(PORT, () => {
   console.log(`   TAVILY_API_KEY: ${process.env.TAVILY_API_KEY ? '✅ set' : '❌ MISSING (web search disabled)'}`);
   console.log('──────────────────────────────────────────\n');
 });
-
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Nexon AI server running on port ${PORT}`);
+});
 // ---------- PROCESS-LEVEL ERROR HANDLERS ----------
 process.on('uncaughtException', (err) => {
   console.error('\n💥 UNCAUGHT EXCEPTION:', err);

@@ -27,6 +27,7 @@ app.use(
     origin: [
       process.env.CLIENT_URL,
       process.env.NEXORA_URL || 'http://localhost:5173',
+    /^http:\/\/192\.168\.\d+\.\d+:\d+$/,
     ],
     credentials: false,
   })
